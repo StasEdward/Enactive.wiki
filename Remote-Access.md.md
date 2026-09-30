@@ -149,8 +149,8 @@ These are current, deliberate, and worth knowing before relying on the feature.
 
 ## Implementation references
 
-- [Design and staged plan](..tree/master/Docs/REMOTE_DESIGN.md)
-- [Deployment and operations runbook](../REMOTE_OPERATIONS.md)
+- [Design and staged plan](../tree/master/Docs/REMOTE_DESIGN.md)
+- [Deployment and operations runbook](../tree/master/Docs/REMOTE_OPERATIONS.md)
 - [Protocol contracts](../tree/master/src/Enactive.Remote.Contracts/Messages.cs)
 - [Gateway](../tree/master/src/Enactive.Remote.Gateway/Program.cs)
 - [Host connection and run loop](../tree/master/src/Enactive.App.Ui/RemoteAccessService.cs)
