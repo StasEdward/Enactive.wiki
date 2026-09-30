@@ -144,7 +144,7 @@ Template limits cover steps, cumulative reported tokens, and elapsed duration. T
 
 ## Implementation references
 
-- [Orchestrator](../src/Enactive.Agents/Orchestrator.cs), [Planner](../src/Enactive.Agents/Planner.cs), [DAG scheduler](../src/Enactive.Agents/DagScheduler.cs)
+- [Orchestrator](../tree/master/src/Enactive.Agents/Orchestrator.cs), [Planner](../src/Enactive.Agents/Planner.cs), [DAG scheduler](../src/Enactive.Agents/DagScheduler.cs)
 - [Reviewer](../src/Enactive.Agents/Reviewer.cs), [Execution journal](../src/Enactive.Core/ExecutionJournal.cs)
 - [Success evaluator](../src/Enactive.Agents/SuccessEvaluator.cs), [Run budget](../src/Enactive.Core/RunBudget.cs)
 - [Context provider](../src/Enactive.Workspace/ContextProvider.cs), [Workspace guard](../src/Enactive.Core/WorkspaceGuard.cs)
