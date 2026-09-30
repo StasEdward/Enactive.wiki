@@ -149,11 +149,11 @@ These are current, deliberate, and worth knowing before relying on the feature.
 
 ## Implementation references
 
-- [Design and staged plan](../REMOTE_DESIGN.md)
+- [Design and staged plan](..tree/master/Docs/REMOTE_DESIGN.md)
 - [Deployment and operations runbook](../REMOTE_OPERATIONS.md)
-- [Protocol contracts](../src/Enactive.Remote.Contracts/Messages.cs)
-- [Gateway](../src/Enactive.Remote.Gateway/Program.cs)
-- [Host connection and run loop](../src/Enactive.App.Ui/RemoteAccessService.cs)
-- [Shell rule for a remote run](../src/Enactive.Remote.Host/RemotePolicy.cs)
-- [Permission handling across both ends](../src/Enactive.Remote.Host/RemoteDecisionHandler.cs)
-- [Local outbox](../src/Enactive.Remote.Host/HostStore.cs)
+- [Protocol contracts](../tree/master/src/Enactive.Remote.Contracts/Messages.cs)
+- [Gateway](../tree/master/src/Enactive.Remote.Gateway/Program.cs)
+- [Host connection and run loop](../tree/master/src/Enactive.App.Ui/RemoteAccessService.cs)
+- [Shell rule for a remote run](../tree/master/src/Enactive.Remote.Host/RemotePolicy.cs)
+- [Permission handling across both ends](../tree/master/src/Enactive.Remote.Host/RemoteDecisionHandler.cs)
+- [Local outbox](../tree/master/src/Enactive.Remote.Host/HostStore.cs)
