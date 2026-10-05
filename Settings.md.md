@@ -100,7 +100,7 @@ Fallback addresses supported execution-provider failures. It does not automatica
 | Setting | When selected | When blank |
 | --- | --- | --- |
 | Plan model | Uses that model for request classification/planning | Uses the worker's base model |
-| Review model | Enables model review of execution/content | Skips model review |
+| Review model | Gives every step a short verdict from that model | Skips model review |
 | Execute light | Uses that model for trivial DAG steps | Uses the worker model for those steps |
 | Execute heavy | Uses that model for complex DAG steps | Uses the worker model for those steps |
 
@@ -116,13 +116,12 @@ Normal execution is configured in **Team → worker model**, not in a separate n
 | Global instructions | Empty | Added to every worker's instructions; use for stable cross-project conventions |
 | Disable local reasoning | On | Native Ollama execution requests use `think:false`; useful when thinking consumes turns without useful output |
 | Verify writes | On | Adds instructions to read written real data back; useful for unreliable writers, costs extra work |
-| Review content | On | Reviews written text for writing-only steps when Review is bound |
 | Revert rejected steps | On | Attempts to restore tracked writes after final rejection, preserving newer conflicting edits |
 | Review retries | 1 | One extra attempt after rejection; allowed range 0–5 |
 | Allow implicit tool calls | Off | Can execute tool calls inferred from assistant text; leave off for normal structured-tool models |
 | Parallel steps | 1 | Number of independent plan steps that may overlap |
 
-Verify writes is an instruction to the worker, not an unconditional host read-back after every write. Review content requires a bound Review model; enabling the toggle alone does not create an evaluator.
+Verify writes is an instruction to the worker, not an unconditional host read-back after every write.
 
 `NumCtx` and Disable local reasoning are passed through the execution loop. Separate Plan/Review requests do not expose equivalent per-phase context/thinking configuration in the current UI. These settings do not configure OpenAI reasoning effort or Anthropic extended/adaptive thinking.
 
@@ -140,7 +139,7 @@ The desktop seeds its initial model/endpoint from `ENACTIVE_MODEL` and `ENACTIVE
 
 `ENACTIVE_WORKSPACE` supplies a desktop workspace startup value. Storage/logging variables apply to the components that read them; the console-specific interpretation is documented in [Console](Console.md#environment-configuration).
 
-Current settings schema version is 5. Migrations preserve older tool-access behavior explicitly and hand a saved worker the tools it already had the capability for under another name — `edit_file`, `create_directory`, `move_file` and `search_files` to a worker that could already write or read, and `copy_file` to one that could do both. `delete_file` is deliberately excluded: it is not a capability anybody already held, so it is added in Settings by somebody who decided to, never by a migration. Startup repair can retain a `settings.before-repair-*.json` copy when repairing problematic settings.
+Current settings schema version is 6. A file that states no version and lists no provider is from before providers and workers existed, and gets a local Ollama provider and the default team on first load — as does a first run with no file. A file that states a version is read as it stands: providers and workers removed and saved stay removed. Migrations preserve older tool-access behavior explicitly and hand a saved worker the tools it already had the capability for under another name — `edit_file`, `create_directory`, `move_file` and `search_files` to a worker that could already write or read, and `copy_file` to one that could do both. `delete_file` is deliberately excluded: it is not a capability anybody already held, so it is added in Settings by somebody who decided to, never by a migration. Startup repair can retain a `settings.before-repair-*.json` copy when repairing problematic settings.
 
 Old legacy fields such as `MultiAgent`, `ReasonerModel`, and the single `BaseUrl`/`Model` are migration inputs. Configure the current Providers/Workers/Bindings schema rather than trying to control a migrated installation through those fields.
 
@@ -148,20 +147,21 @@ Old legacy fields such as `MultiAgent`, `ReasonerModel`, and the single `BaseUrl
 
 | Field | Meaning |
 | --- | --- |
-| Enabled | Whether this computer connects to the gateway at all |
-| Gateway URL | The address of the deployed gateway |
-| Token | The device token the panel issued when this computer was added |
-| Test connection | Verifies address and token, and publishes this computer's workspaces |
+| Answer this computer's remote gateway | Whether this computer connects to the gateway at all |
+| Connection code | The `enactive-connect:` code the panel shows when the computer is registered under Computers; **Connect** applies it at once |
+| Gateway, Computer id, Token | What the last code stored: shown, not edited |
+| Test connection | Greets the gateway with what is stored, and publishes this computer's workspaces |
+| Trusted devices | The browsers that hold this computer's keys, each with **Remove**, and **Add a device** for a one-time link and QR code |
 
 The token is stored with the same operating-system user-level protection as the provider keys, and
-is never written to the settings file in clear text. Changes take effect without restarting the
-application: the connection is re-established with the new settings.
+is never written to the settings file in clear text; the code itself is not kept. Changes take
+effect without restarting the application: the connection is re-established with the new settings.
 
 **Test connection is not only a check.** It connects and syncs, which is what makes this computer's
 workspaces selectable in the panel. A computer that has never synced appears with no workspaces to
 choose.
 
-See [Remote access](Remote-Access.md) for the panel, permissions, and what a remote run may not do.
+See [Remote access](Remote-Access.md) for pairing, devices, the panel, permissions, and what a remote run may not do.
 
 ## Implementation references
 
