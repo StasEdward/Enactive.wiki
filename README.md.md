@@ -19,7 +19,7 @@ This wiki covers the desktop application, its shared execution engine, the conso
 | [Settings](Settings.md) | Providers, Team, Phases, behavior toggles, persistence, and configuration scope |
 | [Choosing models by phase and role](Models-and-Phases.md) | Model responsibilities, selection guidance, routing, recommended setups, and evaluation |
 | [Remote access](Remote-Access.md) | Starting tasks from a browser: the gateway, the panel, permissions, and what a remote run may not do |
-| [Operations and troubleshooting](Operations.md) | History, logs, storage, MCP, recovery, and common problems |
+| [Operations and troubleshooting](Operations.md) | History, logs, storage, MCP, web tools and a SearXNG server, recovery, and common problems |
 
 ## Recommended reading paths
 
